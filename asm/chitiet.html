@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Chi tiết sản phẩm</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="menu.css">
+    <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      background-color: #fff;
+    }
+
+    .container {
+      display: flex;
+      max-width: 1240px;
+      margin: auto;
+      gap: 40px;
+    }
+
+    .thumbnails {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 500px;
+      overflow-y: auto;
+    }
+
+    .thumbnails img {
+      width: 70px;
+      height: 70px;
+      object-fit: cover;
+      border: 2px solid transparent;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: border 0.2s ease;
+    }
+
+    .thumbnails img.active {
+      border-color: #ff5f17;
+    }
+
+    .main-image {
+      flex-grow: 1;
+      position: relative;
+    }
+
+    .main-image img {
+      width: 100%;
+      max-width: 500px;
+      height: auto;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+
+    .badge {
+      margin-top: 20px;
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      color: #666;
+      font-size: 13px;
+      padding: 5px 10px;
+      border-radius: 10px;
+      font-weight: bold;
+    }
+
+    .product-title {
+      font-size: 20px;
+      font-weight: bold;
+      color: #1a1a1a;
+    }
+
+    .product-code {
+      margin: 5px 0;
+      color: gray;
+    }
+
+    .product-price {
+      font-size: 24px;
+      color: #d70000;
+      font-weight: bold;
+    }
+
+    .monthly-payment {
+      color: #555;
+      font-size: 14px;
+    }
+
+    .promotion-box {
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      padding: 10px;
+      margin-top: 10px;
+      background: #f8f8f8;
+    }
+
+    .promotion-box h4 {
+      margin: 0 0 10px;
+    }
+
+    .promotion-box ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .promotion-box li {
+      margin-bottom: 5px;
+    }
+
+    .buttons {
+      margin-top: 15px;
+    }
+
+    .buttons button {
+      padding: 10px 15px;
+      margin: 5px 5px 0 0;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .buy-now { background-color: #d70000; color: white; }
+    .add-cart { background-color: #1a1a1a; color: white; }
+    .call-now { background-color: #002f87; color: white; }
+
+    /* Tab styles */
+    .tab-container {
+      display: flex;
+      gap: 10px;
+      margin-top: 30px;
+    }
+
+    .tab {
+      padding: 10px 15px;
+      background-color: #eee;
+      cursor: pointer;
+      border-radius: 5px 5px 0 0;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .tab.active {
+      background-color: #ff5f17;
+      color: white;
+    }
+
+    .tab-content {
+      display: none;
+      border: 1px solid #ddd;
+      padding: 20px;
+      background: #fff;
+      border-top: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    
+
+  </style>
+</head>
+<body>
+  <div class="menu">
+    <div class="logo">
+        <img src="hinh/logo2.png" alt="" width="100px">
+    </div>
+            <a href="index.html"><i class="fa-regular fa-house"></i></i>Trang Chủ</a>
+            <a href="sanpham.html"><i class="fa-solid fa-bars"></i></i>Trang Sức Cưới</a>
+            <a href="giohang.html"><i class="fa-solid fa-cart-shopping"></i></i>Giỏ hàng</a>
+</div>
+
+<div class="container">
+  <div class="thumbnails" id="thumbs">
+    <img src="sp-gn0000y003148-nhan-vang-24k-pnj-1.png" class="active" onclick="changeImage(this)">
+    <img src="hinh/hinh3.png" onclick="changeImage(this)">
+    <img src="hinh/hinh4.png" onclick="changeImage(this)">
+    <img src="hinh/hinh5.png" onclick="changeImage(this)">
+    <img src="hinh/hinh6.png" onclick="changeImage(this)">
+  </div>
+
+  <div class="main-image">
+    <img id="mainPreview" src="sp-gn0000y003148-nhan-vang-24k-pnj-1.png" alt="Chi tiết sản phẩm">
+    <div class="badge">
+      <div class="product-title">Nhẫn Vàng 24K PNJ 0000Y003148.</div>
+      <div class="product-code">Mã: GMXMXMW003152</div>
+      <div>
+        <span class="product-price">16.252.000 ₫</span>
+        <div class="monthly-payment">Chỉ cần trả 332.000 ₫/tháng</div>
+      </div>
+
+      <div class="promotion-box">
+        <h4>Ưu đãi:</h4>
+        <ul>
+          <li>✔ Ưu đãi đến 200K khi thanh toán bằng <a href="#">VNPAY-QR</a></li>
+          <li>✔ Ưu đãi thêm 200K cho hóa đơn từ 2.5 triệu bằng thẻ tín dụng <a href="#">Xem chi tiết</a></li>
+          <li>✔ Tặng phiếu quà tặng 500K khi mua hóa đơn từ 20 triệu <a href="#">Xem chi tiết</a></li>
+          <li>✔ Cơ hội sở hữu quà tặng đẳng cấp xe Piaggio Liberty Z <a href="#">Xem chi tiết</a></li>
+        </ul>
+      </div>
+
+      <div class="buttons">
+        <button class="buy-now">Mua ngay</button>
+        <button class="add-cart">Thêm vào giỏ hàng</button>
+        <button class="call-now">Gọi ngay (miễn phí)</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="tab-container">
+  <div class="tab active" onclick="showTab(0)">Chính sách hậu mãi</div>
+  <div class="tab" onclick="showTab(1)">Mô tả sản phẩm</div>
+  <div class="tab" onclick="showTab(2)">Câu hỏi thường gặp</div>
+</div>
+
+<div class="tab-content active">
+  <h3>Miễn phí bảo hành 6 tháng</h3>
+  <ul>
+    <li>Bảo hành 6 tháng lỗi kỹ thuật, nước xi.</li>
+  </ul>
+  <h3>Miễn phí siêu âm và đánh bóng bằng máy chuyên dụng trọn đời</h3>
+  <ul>
+    <li>Siêu âm làm sạch sản phẩm bị mờ, xỉn miễn phí trọn đời.</li>
+  </ul>
+  <h3>Miễn phí thay đá ECZ, CZ và đá tổng hợp</h3>
+  <ul>
+    <li>Áp dụng trong thời gian bảo hành.</li>
+  </ul>
+</div>
+
+<div class="tab-content">
+  <p>Đây là nội dung mô tả sản phẩm. (Bạn có thể thêm chi tiết sản phẩm tại đây)</p>
+</div>
+
+<div class="tab-content">
+  <p>Đây là phần câu hỏi thường gặp. (Bạn có thể thêm danh sách câu hỏi tại đây)</p>
+</div>
+
+
+<footer>
+  <div class="footer-container">
+  <div class="contact-info">
+      <h1>hihihaha STUDIO</h1>
+      <p>© 2017 Công Ty Cổ Phần Vàng Bạc Đá Quý Phú Nhuận 170E Phan Đăng Lưu, P.4, Q.Phú Nhuận, TP.Hồ Chí Minh</p>
+      <p>ĐT: 028 3995 1703 - Fax: 028 3995 1702</p>
+      <p>hihihi@gmail.com</p>
+  <div class="social-media">
+      <a href="#"><i class="fa-brands fa-facebook"></i></a>
+      <a href="#"><i class="fa-brands fa-twitter"></i></a>
+      <a href="#"><i class="fa-brands fa-instagram"></i></a>
+      <a href="#"><i class="fa-brands fa-youtube"></i></a>
+  </div>
+  </div>
+  <div class="link-section">
+      <h2>TRANG</h2>
+      <ul>
+      <li><a href="#">Trang chủ</a></li>
+      <li><a href="#">Cửa hàng</a></li>
+      <li><a href="#">Về chúng tôi</a></li>
+      <li><a href="#">Tin tức</a></li>
+      <li><a href="#">Liên hệ</a></li>
+      </ul>
+  </div>
+  <div class="customer-service">
+      <h2>CHĂM SÓC KHÁCH HÀNG</h2>
+      <ul>
+      <li><a href="#">Hướng dẫn thanh toán</a></li>
+      <li><a href="#">Giao hàng</a></li>
+      <li><a href="#">Chính sách đổi trả</a></li>
+      <li><a href="#">Chăm sóc khách hàng</a></li>
+      <li><a href="#">Chính sách đổi trả</a></li>
+      </ul>
+  </div>
+  <div class="news-section">
+      <h2>TIN TỨC</h2>
+          <p><a href="#">28</a>Tháng 3</p>
+          <p>CONCEPT SOFA TRANG SỨC CƯỚI VÀ ĐỒNG HỒ</p>
+          <p>3 bình luận</p>
+          <hr class="hr1">
+          <p><a href="#">27</a> Tháng 4</p>
+          <p>CONTENT TRANG SỨC CƯỚI</p>
+          <p>3 bình luận</p>
+  </div>
+   </div>
+  </footer>
+          <div class="footer-bottom">
+            <div class="mauden"><p>hihihi Studio © </p></div>
+        </div>
+
+<script src="code.js"></script>
+<script src="chitiet.js"></script>
+<script> let id=new URLSearchParams(window.location.search)
+let getId=Number(id.get("id"));
+</script>
+
+</body>
+</html>

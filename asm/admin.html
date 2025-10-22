@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Trang Quản Trị Sản Phẩm</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    body {
+      background: #f6f7fb;
+      margin: 0;
+      padding: 20px;
+      color: #333;
+    }
+
+    h1 {
+      text-align: center;
+      color: #005baa;
+      margin-bottom: 15px;
+    }
+
+    .note {
+      text-align: center;
+      color: #666;
+      margin-bottom: 20px;
+      font-size: 14px;
+    }
+
+    form {
+      background: #fff;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      margin-bottom: 25px;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    form input, form textarea, form button {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 15px;
+    }
+
+    form input[type="file"] {
+      border: none;
+      background: #f0f0f0;
+      padding: 6px;
+      cursor: pointer;
+    }
+
+    form button {
+      background: #005baa;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.25s;
+    }
+
+    form button:hover {
+      background: #0078d7;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: 12px;
+      text-align: center;
+      border-bottom: 1px solid #eee;
+    }
+
+    th {
+      background: #005baa;
+      color: white;
+    }
+
+    tr:hover td {
+      background: #f2f8ff;
+    }
+
+    img {
+      border-radius: 8px;
+    }
+
+    .btn {
+      padding: 6px 10px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .btn-edit {
+      background-color: #ffc107;
+      color: #222;
+    }
+
+    .btn-delete {
+      background-color: #dc3545;
+      color: white;
+    }
+
+    .btn-edit:hover {
+      background-color: #ffca2c;
+    }
+
+    .btn-delete:hover {
+      background-color: #e74c3c;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1> Quản Lý Sản Phẩm</h1>
+
+
+    <form id="productForm">
+      <input type="text" id="name" placeholder="Tên sản phẩm" />
+      <input type="number" id="price" placeholder="Giá (VNĐ)" />
+      <input type="text" id="cate" placeholder="Danh mục (VD: Nhẫn, Dây chuyền...)" />
+
+  
+      <input type="file" id="uploadImage" accept="image/*" />
+      <input type="hidden" id="image" placeholder="Đường dẫn hình ảnh (tự động khi chọn)" />
+
+
+      <textarea id="detail" placeholder="Mô tả sản phẩm"></textarea>
+      <button type="submit">Thêm sản phẩm</button>
+    </form>
+
+
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Tên</th>
+          <th>Giá</th>
+          <th>Danh mục</th>
+          <th>Ảnh</th>
+          <th>Thao tác</th>
+        </tr>
+      </thead>
+      <tbody id="productTable">
+        <tr><td colspan="6" style="text-align:center;color:gray">Đang tải dữ liệu...</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+
+  <script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đăng nhập / Đăng ký</title>
+
+  <link rel="stylesheet" href="menu.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <style>
+    .login-container {
+      max-width: 400px;
+      background: #fff;
+      margin: 60px auto;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      font-family: 'Segoe UI', sans-serif;
+      animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .login-container h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    .login-container input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 15px;
+    }
+
+    .login-container button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      background-color: #ff5f17;
+      color: #fff;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s;
+      margin-top: 8px;
+    }
+
+    .login-container button:hover {
+      background-color: #e04d10;
+    }
+
+    .toggle {
+      text-align: center;
+      color: #ff5f17;
+      margin-top: 10px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    .toggle:hover { text-decoration: underline; }
+
+    .error {
+      color: red;
+      text-align: center;
+      margin-top: 10px;
+      font-weight: 500;
+    }
+
+    .success {
+      color: green;
+      text-align: center;
+      margin-top: 10px;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="menu">
+    <div class="logo">
+      <img src="hinh/logo2.png" alt="Logo" width="100px" />
+    </div>
+    <a href="index.html"><i class="fa-regular fa-house"></i>Trang Chủ</a>
+    <a href="sanpham.html"><i class="fa-solid fa-bars"></i>Trang Sức Cưới</a>
+    <a href="dangnhap.html"><i class="fa-regular fa-user"></i>Đăng nhập</a>
+    <a href="giohang.html"><i class="fa-solid fa-cart-shopping"></i>Giỏ hàng</a>
+  </div>
+
+
+  <div class="login-container" id="form-container">
+    <h2 id="form-title">Đăng nhập</h2>
+
+    <input type="text" id="username" placeholder="Tên đăng nhập" required />
+    <input type="password" id="password" placeholder="Mật khẩu" required />
+
+    <div id="confirm-password-container" style="display: none;">
+      <input type="password" id="confirm-password" placeholder="Nhập lại mật khẩu" />
+    </div>
+
+    <button onclick="handleSubmit()">Đăng nhập</button>
+    <div class="toggle" onclick="toggleForm()">Chưa có tài khoản? Đăng ký</div>
+
+    <div class="error" id="error-message"></div>
+    <div class="success" id="success-message"></div>
+  </div>
+
+
+  <footer>
+    <div class="footer-container">
+      <div class="contact-info">
+        <h1>hihihaha STUDIO</h1>
+        <p>© 2017 Công Ty Cổ Phần Vàng Bạc Đá Quý Phú Nhuận 170E Phan Đăng Lưu, P.4, Q.Phú Nhuận, TP.Hồ Chí Minh</p>
+        <p>ĐT: 028 3995 1703 - Fax: 028 3995 1702</p>
+        <p>hihihi@gmail.com</p>
+        <div class="social-media">
+          <a href="#"><i class="fa-brands fa-facebook"></i></a>
+          <a href="#"><i class="fa-brands fa-twitter"></i></a>
+          <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="link-section">
+        <h2>TRANG</h2>
+        <ul>
+          <li><a href="#">Trang chủ</a></li>
+          <li><a href="#">Cửa hàng</a></li>
+          <li><a href="#">Về chúng tôi</a></li>
+          <li><a href="#">Tin tức</a></li>
+          <li><a href="#">Liên hệ</a></li>
+        </ul>
+      </div>
+      <div class="customer-service">
+        <h2>CHĂM SÓC KHÁCH HÀNG</h2>
+        <ul>
+          <li><a href="#">Hướng dẫn thanh toán</a></li>
+          <li><a href="#">Giao hàng</a></li>
+          <li><a href="#">Chính sách đổi trả</a></li>
+          <li><a href="#">Chăm sóc khách hàng</a></li>
+          <li><a href="#">Chính sách đổi trả</a></li>
+        </ul>
+      </div>
+      <div class="news-section">
+        <h2>TIN TỨC</h2>
+        <p><a href="#">28</a>Tháng 3</p>
+        <p>CONCEPT SOFA TRANG SỨC CƯỚI VÀ ĐỒNG HỒ</p>
+        <p>3 bình luận</p>
+        <hr class="hr1" />
+        <p><a href="#">27</a> Tháng 4</p>
+        <p>CONTENT TRANG SỨC CƯỚI</p>
+        <p>3 bình luận</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="footer-bottom">
+    <div class="mauden"><p>hihihi Studio ©</p></div>
+  </div>
+
+  <script src="dangnhap.js"></script>
+</body>
+</html>

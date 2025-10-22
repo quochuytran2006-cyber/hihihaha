@@ -1,0 +1,301 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+}
+.menu{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: white;
+}
+.menu a{
+    color: black;
+    text-decoration: none;
+    padding: 30px;
+    font-size: 24px;
+}
+.banner{
+    justify-content: center;
+    
+}
+
+
+
+
+
+.slideshow-container {
+    position: relative;
+    margin: auto;
+  }
+  
+  /* Hide the images by default */
+  .mySlides {
+    display: none;
+  }
+  
+  /* Next & previous buttons */
+  .prev, .next {
+    cursor: pointer;
+    position: absolute;
+    top: 50%;
+    width: auto;
+    margin-top: -22px;
+    padding: 16px;
+    color: white;
+    font-weight: bold;
+    font-size: 18px;
+    transition: 0.6s ease;
+    border-radius: 0 3px 3px 0;
+    user-select: none;
+  }
+  
+  /* Position the "next button" to the right */
+  .next {
+    right: 0;
+    border-radius: 3px 0 0 3px;
+  }
+  
+  /* On hover, add a black background color with a little bit see-through */
+  .prev:hover, .next:hover {
+    background-color: rgba(0,0,0,0.8);
+  }
+  
+  /* Caption text */
+  .text {
+    color: #f2f2f2;
+    font-size: 15px;
+    padding: 8px 12px;
+    position: absolute;
+    bottom: 8px;
+    width: 100%;
+    text-align: center;
+  }
+  
+  /* Number text (1/3 etc) */
+  .numbertext {
+    color: #f2f2f2;
+    font-size: 12px;
+    padding: 8px 12px;
+    position: absolute;
+    top: 0;
+  }
+  
+  /* The dots/bullets/indicators */
+  .dot {
+    cursor: pointer;
+    height: 15px;
+    width: 15px;
+    margin: 0 2px;
+    background-color: #bbb;
+    border-radius: 50%;
+    display: inline-block;
+    transition: background-color 0.6s ease;
+  }
+  
+  .active, .dot:hover {
+    background-color: #717171;
+  }
+  
+  /* Fading animation */
+  .fade {
+    animation-name: fade;
+    animation-duration: 1.5s;
+  }
+  
+  @keyframes fade {
+    from {opacity: .4}
+    to {opacity: 1}
+  }
+
+  /* Định dạng chung */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* Bố cục danh sách sản phẩm */
+#sanphammoi {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+/* Hộp sản phẩm */
+.khung {
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.khung:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Ảnh sản phẩm */
+.image-container {
+    width: 100%;
+    height: 180px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f8f8f8;
+}
+
+.image-container img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.image-container img:hover {
+    transform: scale(1.1);
+}
+
+/* Thông tin sản phẩm */
+.info {
+    padding: 15px;
+    text-align: center;
+}
+
+.tensp {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #333;
+}
+
+.gia {
+    font-size: 14px;
+    color: #d0021b;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+/* Nút mua hàng */
+.buy {
+    display: inline-block;
+    background: #ff5f17;
+    color: #fff;
+    border: none;
+    padding: 8px 15px;
+    font-size: 14px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.buy:hover {
+    background: #e04d10;
+}
+.chohuy {
+    float: left;
+}
+footer {
+    padding: 20px;
+    background: white;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-around;
+    padding: 30px;
+}
+.link-section{
+    margin-left: 10%;
+}
+.link-section li {
+    padding: 5px 0;
+}
+.customer-service li{
+    padding: 5px 0;
+}
+.contact-info, .link-section, .customer-service, .news-section {
+    width: 24%;
+
+}
+.contact-info a p{
+    padding-bottom: 25px;
+}
+h1, h2 {
+    margin: 10px 0;
+    font-size: 15px;
+}
+p{
+    color: #141313;
+    font-size: 12px;
+}
+ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+ul li {
+    margin: 5px 0;
+}
+.hr1{
+    width: 65%;
+    margin-left: 2px;
+    border: 1px solid #ffffff;
+}
+ul li a {
+    color: black;
+    text-decoration: none;
+    font-size: 12px;
+}
+
+ul li a:hover {
+    text-decoration: underline;
+}
+
+.social-media a {
+    margin-bottom: 60px;
+    justify-content: center;
+    padding: 0 15px;
+}
+.social-media a{
+    color: white;
+}
+.social-media a i{
+   display: inline-block;
+   margin-top: 20px;
+}
+.footer-bottom {
+    text-align: center;
+    color: #DBDFD0;
+    padding: 5px;
+    background-color: #201f1f;
+}
+.news-section p{
+    padding: 5px 0;
+}
+.news-section p a{
+    font-size: 35px;
+    padding: 5px;
+    text-decoration: none;
+    color: gray;
+}
+
+.hidden {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.6s ease-in-out;
+    font-size: 30px;
+  }
+  .show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .mauden p{
+    color: white;
+  }
+  

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Giỏ hàng</title>
+    <link rel="stylesheet" href="menu.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<style>
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f9f9f9;
+  margin: 0;
+  padding: 0;
+}
+
+header {
+  color: white;
+  text-align: center;
+}
+
+#cart-container, .cart-container {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 20px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.08);
+}
+
+#cart-container h2, .cart-container h2 {
+  text-align: center;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #ddd;
+  padding: 15px 0;
+  transition: background 0.2s ease;
+}
+
+.cart-item:hover {
+  background: #fef5ef;
+}
+
+.cart-item img {
+  width: 90px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-right: 20px;
+  border: 1px solid #eee;
+}
+
+.item-info {
+  flex: 1;
+}
+
+.item-info h3 {
+  margin: 0;
+  font-size: 18px;
+  color: #222;
+}
+
+.item-info p {
+  color: #ff5f17;
+  font-weight: bold;
+  margin-top: 4px;
+}
+
+.remove-btn {
+  background-color: #ff5f17;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background 0.2s ease;
+}
+
+.remove-btn:hover {
+  background-color: darkred;
+}
+
+.total {
+  text-align: right;
+  font-size: 20px;
+  margin-top: 20px;
+  color: #333;
+  border-top: 2px solid #eee;
+  padding-top: 10px;
+}
+
+.checkout-btn {
+  background-color: #ff5f17;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  transition: background 0.2s ease;
+}
+
+.checkout-btn:hover {
+  background-color: #e64a00;
+}
+
+.back-link {
+  display: inline-block;
+  margin-top: 15px;
+  text-decoration: none;
+  color: #ff5f17;
+  font-weight: 500;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+
+.empty-message {
+  text-align: center;
+  color: gray;
+  font-style: italic;
+  font-size: 18px;
+  margin: 30px 0;
+}
+
+.checkout-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 450px;
+  margin: 20px auto;
+}
+
+.checkout-form label {
+  font-weight: 600;
+  color: #333;
+}
+
+.checkout-form input,
+.checkout-form textarea {
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 15px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.checkout-form textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.confirm-btn {
+  background-color: #ff5f17;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  margin-top: 10px;
+}
+
+.confirm-btn:hover {
+  background-color: #e64a00;
+}
+
+.thankyou-message {
+  text-align: center;
+  margin-top: 30px;
+  line-height: 1.6;
+}
+
+.thankyou-message h2 {
+  color: #ff5f17;
+  margin-bottom: 10px;
+}
+
+.thankyou-message p {
+  color: #555;
+  font-size: 16px;
+}
+
+@media (max-width: 600px) {
+  .cart-item {
+    flex-direction: column;
+    text-align: center;
+  }
+  .cart-item img {
+    margin-bottom: 10px;
+  }
+  .remove-btn {
+    margin-top: 10px;
+  }
+}
+
+.quantity-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.qty-btn {
+  background-color: #ff5f17;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  width: 28px;
+  height: 28px;
+  font-size: 18px;
+  cursor: pointer;
+  line-height: 1;
+  transition: background 0.2s ease;
+}
+
+.qty-btn:hover {
+  background-color: #e64a00;
+}
+
+.qty-value {
+  font-weight: bold;
+  font-size: 16px;
+  color: #333;
+}
+
+
+</style>
+</head>
+<body>
+  <header>
+    <div class="menu">
+        <div class="logo">
+            <img src="hinh/logo2.png" alt="" width="100px">
+        </div>
+          <a href="index.html"><i class="fa-regular fa-house"></i></i>Trang Chủ</a>
+          <a href="sanpham.html"><i class="fa-solid fa-bars"></i></i>Trang Sức Cưới</a>
+    <div id="cart-icon">
+        <a href="giohang.html"><i class="fa-solid fa-cart-shopping"></i>Giỏ hàng</a>
+        <span id="cart-count">0</span>
+    </div>
+</header>
+
+    <div class="cart-container" id="cart-container">
+    </div>
+
+
+         <footer>
+          <div class="footer-container">
+          <div class="contact-info">
+              <h1>hihihaha STUDIO</h1>
+              <p>© 2017 Công Ty Cổ Phần Vàng Bạc Đá Quý Phú Nhuận 170E Phan Đăng Lưu, P.4, Q.Phú Nhuận, TP.Hồ Chí Minh</p>
+              <p>ĐT: 028 3995 1703 - Fax: 028 3995 1702</p>
+              <p>hihihi@gmail.com</p>
+          <div class="social-media">
+              <a href="#"><i class="fa-brands fa-facebook"></i></a>
+              <a href="#"><i class="fa-brands fa-twitter"></i></a>
+              <a href="#"><i class="fa-brands fa-instagram"></i></a>
+              <a href="#"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+          </div>
+          <div class="link-section">
+              <h2>TRANG</h2>
+              <ul>
+              <li><a href="#">Trang chủ</a></li>
+              <li><a href="#">Cửa hàng</a></li>
+              <li><a href="#">Về chúng tôi</a></li>
+              <li><a href="#">Tin tức</a></li>
+              <li><a href="#">Liên hệ</a></li>
+              </ul>
+          </div>
+          <div class="customer-service">
+              <h2>CHĂM SÓC KHÁCH HÀNG</h2>
+              <ul>
+              <li><a href="#">Hướng dẫn thanh toán</a></li>
+              <li><a href="#">Giao hàng</a></li>
+              <li><a href="#">Chính sách đổi trả</a></li>
+              <li><a href="#">Chăm sóc khách hàng</a></li>
+              <li><a href="#">Chính sách đổi trả</a></li>
+              </ul>
+          </div>
+          <div class="news-section">
+              <h2>TIN TỨC</h2>
+                  <p><a href="#">28</a>Tháng 3</p>
+                  <p>CONCEPT SOFA TRANG SỨC CƯỚI VÀ ĐỒNG HỒ</p>
+                  <p>3 bình luận</p>
+                  <hr class="hr1">
+                  <p><a href="#">27</a> Tháng 4</p>
+                  <p>CONTENT TRANG SỨC CƯỚI</p>
+                  <p>3 bình luận</p>
+          </div>
+           </div>
+          </footer>
+          <div class="footer-bottom">
+              <div class="mauden"><p>hihihi Studio © </p></div>
+          </div>
+</body>
+</html>
+<script src="giohang.js"></script>

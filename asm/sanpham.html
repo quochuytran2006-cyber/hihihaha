@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PNJ</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+</head>
+<body>
+  <header>
+
+     <div class="menu">
+            <div class="logo">
+                <img src="hinh/logo2.png" alt="" width="100px">
+            </div>
+            <a href="index.html"><i class="fa-regular fa-house"></i></i>Trang Chủ</a>
+            <a href="sanpham.html"><i class="fa-solid fa-bars"></i></i>Trang Sức Cưới</a>
+            <a href="dangnhap.html"><i class="fa-regular fa-user"></i></i>Đăng nhập</a>
+    </div>
+    <div>
+<button id="open-cart" class="cart-btn">Giỏ hàng (<span id="cart-count">0</span>)</button>
+
+    </div>
+  </header>
+
+  <main class="container" id="app">
+    <div class="controls">
+      <select id="cate"><option value="all">Tất cả danh mục</option></select>
+      <select id="price">
+        <option value="all">Tất cả giá</option>
+        <option value="0-50">5.000.000 - 10.000.000</option>
+        <option value="50-150">15.000.000 - 18.000.000</option>
+        <option value="150000-999999999999">20.000.000.000+</option>
+      </select>
+      <input id="q" type="text" placeholder="Tìm theo tên..." />
+      <button id="clear">Reset</button>
+    </div>
+
+    <section id="products" class="grid"></section>
+
+    <section id="thankyou" style="display:none;" class="thank">
+      <h2>Cảm ơn bạn đã đặt hàng!</h2>
+      <p class="small">Đơn hàng của bạn đã được ghi nhận (demo). Reload trang để tiếp tục mua.</p>
+    </section>
+  </main>
+
+    <footer>
+        <div class="footer-container">
+        <div class="contact-info">
+            <h1>hihihaha STUDIO</h1>
+            <p>© 2017 Công Ty Cổ Phần Vàng Bạc Đá Quý Phú Nhuận 170E Phan Đăng Lưu, P.4, Q.Phú Nhuận, TP.Hồ Chí Minh</p>
+            <p>ĐT: 028 3995 1703 - Fax: 028 3995 1702</p>
+            <p>hihihi@gmail.com</p>
+        <div class="social-media">
+            <a href="#"><i class="fa-brands fa-facebook"></i></a>
+            <a href="#"><i class="fa-brands fa-twitter"></i></a>
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+        </div>
+        <div class="link-section">
+            <h2>TRANG</h2>
+            <ul>
+            <li><a href="#">Trang chủ</a></li>
+            <li><a href="#">Cửa hàng</a></li>
+            <li><a href="#">Về chúng tôi</a></li>
+            <li><a href="#">Tin tức</a></li>
+            <li><a href="#">Liên hệ</a></li>
+            </ul>
+        </div>
+        <div class="customer-service">
+            <h2>CHĂM SÓC KHÁCH HÀNG</h2>
+            <ul>
+            <li><a href="#">Hướng dẫn thanh toán</a></li>
+            <li><a href="#">Giao hàng</a></li>
+            <li><a href="#">Chính sách đổi trả</a></li>
+            <li><a href="#">Chăm sóc khách hàng</a></li>
+            <li><a href="#">Chính sách đổi trả</a></li>
+            </ul>
+        </div>
+        <div class="news-section">
+            <h2>TIN TỨC</h2>
+                <p><a href="#">28</a>Tháng 3</p>
+                <p>CONCEPT SOFA TRANG SỨC CƯỚI VÀ ĐỒNG HỒ</p>
+                <p>3 bình luận</p>
+                <hr class="hr1">
+                <p><a href="#">27</a> Tháng 4</p>
+                <p>CONTENT TRANG SỨC CƯỚI</p>
+                <p>3 bình luận</p>
+        </div>
+         </div>
+        </footer>
+        <div class="footer-bottom">
+            <div class="mauden"><p>hihihi Studio © </p></div>
+        </div>
+
+  <template id="cart-template">
+    <div class="cart-panel" id="cart-panel">
+      <h3>Giỏ hàng</h3>
+      <div id="cart-items"></div>
+      <div class="cart-actions">
+        <div class="small">Tổng: <strong id="cart-total">0</strong> đ</div>
+        <button id="checkout-btn" class="btn">Thanh toán</button>
+      </div>
+    </div>
+  </template>
+
+  <script src="code.js"></script>
+</body>
+</html>
